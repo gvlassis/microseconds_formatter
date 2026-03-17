@@ -1,7 +1,7 @@
 # microseconds_formatter
 
 ## Description
-Convenient Python formatter from and to microseconds. It supports the dd:hh:mm:ss format, as well as a human-friendly adaptive format. It uses [test_functions](https://github.com/gvlassis/test_functions) for minimal testing.
+Convenient Python formatter from and to microseconds (floats are internally rounded to integers). It supports the dd:hh:mm:ss format, as well as a human-friendly adaptive format. It uses [test_functions](https://github.com/gvlassis/test_functions) for minimal testing.
 
 ## Getting Started
 1) Install/update(-U) microseconds_formatter from GitHub

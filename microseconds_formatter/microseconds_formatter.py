@@ -21,27 +21,41 @@ MILLISECONDS_IN_DAYS = MILLISECONDS_IN_SECONDS * SECONDS_IN_DAYS
 MICROSECONDS_IN_DAYS = MICROSECONDS_IN_MILLISECONDS * MILLISECONDS_IN_DAYS
 
 def milliseconds(microseconds=0):
+    microseconds = round(microseconds)
+
     return round(microseconds / MICROSECONDS_IN_MILLISECONDS)
 
 def seconds(microseconds=0):
+    microseconds = round(microseconds)
+
     return round(microseconds / MICROSECONDS_IN_SECONDS)
 
 def minutes(microseconds=0):
+    microseconds = round(microseconds)
+
     return round(microseconds / MICROSECONDS_IN_MINUTES)
 
 def hours(microseconds=0):
+    microseconds = round(microseconds)
+
     return round(microseconds / MICROSECONDS_IN_HOURS)
 
 def days(microseconds=0):
+    microseconds = round(microseconds)
+
     return round(microseconds / MICROSECONDS_IN_DAYS)
 
 def milliseconds_microseconds(microseconds=0):
+    microseconds = round(microseconds)
+
     milliseconds_ = microseconds // MICROSECONDS_IN_MILLISECONDS
     microseconds = microseconds % MICROSECONDS_IN_MILLISECONDS
 
     return milliseconds_, microseconds
 
 def seconds_milliseconds_microseconds(microseconds=0):
+    microseconds = round(microseconds)
+
     seconds_ = microseconds // MICROSECONDS_IN_SECONDS
     microseconds = microseconds % MICROSECONDS_IN_SECONDS
 
@@ -50,6 +64,8 @@ def seconds_milliseconds_microseconds(microseconds=0):
     return seconds_, milliseconds_, microseconds
 
 def minutes_seconds_milliseconds_microseconds(microseconds=0):
+    microseconds = round(microseconds)
+
     minutes_ = microseconds // MICROSECONDS_IN_MINUTES
     microseconds = microseconds % MICROSECONDS_IN_MINUTES
 
@@ -58,6 +74,8 @@ def minutes_seconds_milliseconds_microseconds(microseconds=0):
     return minutes_, seconds_, milliseconds_, microseconds
 
 def hours_minutes_seconds_milliseconds_microseconds(microseconds=0):
+    microseconds = round(microseconds)
+
     hours_ = microseconds // MICROSECONDS_IN_HOURS
     microseconds = microseconds % MICROSECONDS_IN_HOURS
     
@@ -66,6 +84,8 @@ def hours_minutes_seconds_milliseconds_microseconds(microseconds=0):
     return hours_, minutes_, seconds_, milliseconds_, microseconds
 
 def days_hours_minutes_seconds_milliseconds_microseconds(microseconds=0):
+    microseconds = round(microseconds)
+
     days_ = microseconds // MICROSECONDS_IN_DAYS
     microseconds = microseconds % MICROSECONDS_IN_DAYS
     
@@ -74,6 +94,8 @@ def days_hours_minutes_seconds_milliseconds_microseconds(microseconds=0):
     return days_, hours_, minutes_, seconds_, milliseconds_, microseconds
 
 def dd_hh_mm_ss(microseconds=0):
+    microseconds = round(microseconds)
+
     # Round to the nearest second
     microseconds = seconds(microseconds) * MICROSECONDS_IN_SECONDS
     days_, hours_, minutes_, seconds_, milliseconds_, microseconds = days_hours_minutes_seconds_milliseconds_microseconds(microseconds)
@@ -81,6 +103,8 @@ def dd_hh_mm_ss(microseconds=0):
     return f"{days_:02}:{hours_:02}:{minutes_:02}:{seconds_:02}"
 
 def adaptive(microseconds=0):
+    microseconds = round(microseconds)
+
     days_, hours_, minutes_, seconds_, milliseconds_, microseconds_ = days_hours_minutes_seconds_milliseconds_microseconds(microseconds)
 
     if days_ > 0:
@@ -236,6 +260,11 @@ def test_adaptive():
             ("789μs", adaptive(microseconds_in(0,0,0,0,0,789))),
             ("89μs", adaptive(microseconds_in(0,0,0,0,0,89))),
             ("0μs", adaptive(microseconds_in())),
+            ("10ms", adaptive(10010.0)),
+            ("10.1ms", adaptive(10100.1)),
+            ("11ms", adaptive(10949.9)),
+            ("11ms", adaptive(10950.1)),
+            ("10s", adaptive(10010000.2)),
         ]
     )
 
